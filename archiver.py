@@ -55,9 +55,19 @@ class ArkhivDoski:
             print("Архив пуст")
             return
 
+        # группируем по колонкам
+        po_kolonkam = {}
+        for z in arhiv:
+            kolonka = z.get("kolonka", "неизвестно")
+            po_kolonkam[kolonka] = po_kolonkam.get(kolonka, 0) + 1
+
         print(f"\n{'=' * 40}")
         print(f"  АРХИВ ДОСКИ ({len(arhiv)} карточек)")
         print(f"{'=' * 40}")
+        print(f"\n  По колонкам:")
+        for kolonka, count in po_kolonkam.items():
+            print(f"    {kolonka}: {count}")
+        print(f"\n  Последние архивированные:")
         for z in arhiv[-5:]:
             print(f"  {z['title']} — {z['arhivirovano']}")
         print(f"{'=' * 40}\n")
