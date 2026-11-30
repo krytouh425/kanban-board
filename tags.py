@@ -62,10 +62,19 @@ class MenedzherTegov:
             print("Тегов нет")
             return
 
+        # считаем общее количество карточек с тегами
+        vsego_s_tegami = len([
+            card for card in self.board.cards.values()
+            if card.tags
+        ])
+
         print(f"\n{'=' * 40}")
         print(f"  ТЕГИ НА ДОСКЕ ({len(tegi)})")
+        print(f"  Карточек с тегами: {vsego_s_tegami}")
         print(f"{'=' * 40}")
         for teg in tegi:
-            count = len(self.kartochki_po_tegu(teg))
-            print(f"  #{teg} — {count} карточек")
+            kartochki = self.kartochki_po_tegu(teg)
+            print(f"  #{teg} — {len(kartochki)} карточек")
+            for card in kartochki[:2]:
+                print(f"    · {card.title}")
         print(f"{'=' * 40}\n")
