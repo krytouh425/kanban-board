@@ -19,10 +19,16 @@ def index():
 def add_card():
     # создаём новую карточку
     board = storage.load()
-    danye = request.json
+    danye = request.get_json(silent=True)
+
+    if not danye:
+        return jsonify({"error": "Пустое тело запроса"}), 400
 
     if not danye.get("title"):
         return jsonify({"error": "Название обязательно"}), 400
+
+    if not danye.get("column_id"):
+        return jsonify({"error": "Колонка обязательна"}), 400
 
     card = board.add_card(
         title=danye["title"],
